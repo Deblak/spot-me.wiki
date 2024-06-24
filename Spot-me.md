@@ -43,3 +43,9 @@ Le projet Spot-me permet de géolocaliser des événements, des bons plans, des 
 | **Latitude** | Décimal | 9,6    à vérifier  | Oui         | 48.8575475 |
 |**Longitude**| Texte    | 9,6    à vérifier  | Oui         | 2.3513765 |
 
+### Modèle Conceptuel des Données (MCD)
+![mcd](https://github.com/Deblak/spot-me/assets/86655346/ed11bbb0-34b1-47bd-910f-504edb50a0d1)
+
+### Modèle Logique des Données relationnel (MLD-R)
+![mld-r](https://github.com/Deblak/spot-me/assets/86655346/8c6fca64-d11e-40f6-ad44-e0019d188583)
+
