@@ -44,8 +44,21 @@ Le projet Spot-me permet de géolocaliser des événements, des bons plans, des 
 |**Longitude**| Texte    | 9,6    à vérifier  | Oui         | 2.3513765 |
 
 ### Modèle Conceptuel des Données (MCD)
-![mcd](https://github.com/Deblak/spot-me/assets/86655346/ed11bbb0-34b1-47bd-910f-504edb50a0d1)
+![mcd](https://github.com/Deblak/spot-me/assets/86655346/fcfd2497-7922-4ac6-b5bc-2cc05306ebde)
 
 ### Modèle Logique des Données relationnel (MLD-R)
-![mld-r](https://github.com/Deblak/spot-me/assets/86655346/8c6fca64-d11e-40f6-ad44-e0019d188583)
+![mld-r](https://github.com/Deblak/spot-me/assets/86655346/731fb742-6d8b-4b02-95eb-975f62269d85)
 
+
+### Modèle Physique des Données (MPD)
+```
+CREATE TABLE t_spots(
+   spot_name VARCHAR(200),
+   spot_lat DECIMAL(50),
+   spot_lng DECIMAL(50),
+   spot_desc VARCHAR(2000),
+   spot_img VARCHAR(60),
+   CONSTRAINT t_spots_pkey PRIMARY KEY(spot_name, spot_lat, spot_lng)
+);
+
+```
