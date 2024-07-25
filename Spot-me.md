@@ -43,6 +43,13 @@ Le projet Spot-me permet de géolocaliser des événements, des bons plans, des 
 | **Latitude** | Décimal | 9,6    à vérifier  | Oui         | 48.8575475 |
 |**Longitude**| Texte    | 9,6    à vérifier  | Oui         | 2.3513765 |
 
+#### Entité : catégorie
+
+| Attribut    | Type     | Longueur/Précision | Obligatoire | Exemples |
+|-------------|----------|--------------------|-------------|----------|
+| **Nom**     | Texte    | 100                | Oui         | Restaurant, Cinéma, Bar |
+
+
 ### Modèle Conceptuel des Données (MCD)
 ![mcd](https://github.com/Deblak/spot-me/assets/86655346/fcfd2497-7922-4ac6-b5bc-2cc05306ebde)
 
