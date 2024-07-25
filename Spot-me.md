@@ -60,29 +60,49 @@ Le projet Spot-me permet de géolocaliser des événements, des bons plans, des 
 
 ### Modèle Physique des Données (MPD)
 ```sql
+
+CREATE TABLE t_categories(
+   category_name VARCHAR(200),
+   CONSTRAINT t_categories_pkey PRIMARY KEY(category_name) 
+);
+
 CREATE TABLE t_spots(
    spot_name VARCHAR(200),
    spot_lat DECIMAL(9,6),
    spot_lng DECIMAL(9,6),
    spot_desc VARCHAR(2000),
    spot_img VARCHAR(41),
-   CONSTRAINT t_spots_pkey PRIMARY KEY(spot_name, spot_lat, spot_lng)
+   category_name VARCHAR(100),
+   CONSTRAINT t_spots_pkey PRIMARY KEY (spot_name, spot_lat, spot_lng), 
+   CONSTRAINT t_spots_fkey FOREIGN KEY (category_name) REFERENCES t_categories (category_name)
 );
+
 ```
 ## Implémentation de la base de données
 ### Script DDL de mise en place de la base de donnée
 ```sql
 DROP TABLE IF EXISTS t_spots;
+DROP TABLE IF EXISTS t_categories;
+
+CREATE TABLE t_categories(
+    id_category INT GENERATED ALWAYS AS IDENTITY,
+	category_name VARCHAR(100),
+        CONSTRAINT id_category_pkey PRIMARY KEY(id_category),
+	CONSTRAINT t_category_name_ukey UNIQUE (category_name)
+);
 
 CREATE TABLE t_spots(
 	id_spot INT GENERATED ALWAYS AS IDENTITY,
-	spot_name VARCHAR(200),
-	spot_lat DECIMAL(9,6),
-	spot_lng DECIMAL(9,6),
+	spot_name VARCHAR(200) NOT null,
+	spot_lat DECIMAL(9,6) NOT null,
+	spot_lng DECIMAL(9,6) NOT null,
 	spot_desc VARCHAR(2000),
 	spot_img VARCHAR(41),
+        category_name VARCHAR(100),
+
 	CONSTRAINT t_id_spot_pkey PRIMARY KEY(id_spot),
-	CONSTRAINT t_spots_ukey UNIQUE (spot_name, spot_lat, spot_lng)
+	CONSTRAINT t_spots_ukey UNIQUE (spot_name, spot_lat, spot_lng),
+	CONSTRAINT t_spots_fkey FOREIGN KEY (category_name) REFERENCES t_categories (category_name)
 );
 ```
 
