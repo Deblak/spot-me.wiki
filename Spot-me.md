@@ -86,7 +86,7 @@ DROP TABLE IF EXISTS t_categories;
 
 CREATE TABLE t_categories(
     id_category INT GENERATED ALWAYS AS IDENTITY,
-	category_name VARCHAR(100),
+	category_name VARCHAR(100) NOT NULL,
         CONSTRAINT id_category_pkey PRIMARY KEY(id_category),
 	CONSTRAINT t_category_name_ukey UNIQUE (category_name)
 );
